@@ -66,3 +66,9 @@ create trigger check_roster before insert on auth.users for each row execute fun
 -- Starting data
 insert into public.admins (email) values ('cameronbenjelloun29@gmail.com') on conflict do nothing;
 insert into public.settings (key, value) values ('discord', 'https://discord.gg/gxMjMVB') on conflict do nothing;
+
+-- Let the website (logged-in users) use these tables; the policies above still decide what each person can see.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.roster, public.settings, public.progress to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin(), public.my_email() to authenticated;
