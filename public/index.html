@@ -40,36 +40,32 @@ input.f{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px 
     <h1>Welcome to <span>Islam Sales School</span></h1>
     <p class="mute">Your student portal: roadmap, modules and everything you need in one place.</p>
 
-    <form id="fLogin" class="box">
-      <input class="f" id="lEmail" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+    <form id="fCode" class="box">
+      <p>Enter your portal code. You got it from Cam when you joined.</p>
+      <input class="f code" id="codeIn" placeholder="ISS-XXXXXX" autocomplete="off" autocapitalize="characters" aria-label="Portal code">
+      <div style="height:12px"></div>
+      <button class="btn" style="width:100%;justify-content:center">Enter the portal →</button>
+      <div class="err" id="cErr" role="alert"></div>
+    </form>
+
+    <form id="fLogin" class="box hide">
+      <p>Coach login</p>
+      <input class="f" id="lEmail" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
       <div style="height:10px"></div>
       <input class="f" id="lPass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
       <div style="height:12px"></div>
       <button class="btn" style="width:100%;justify-content:center">Log in →</button>
       <div class="err" id="lErr" role="alert"></div>
-      <p class="mute" style="font-size:14px;margin:10px 0 0">
-        <a href="#" id="toSignup">First time? Create your account</a> · <a href="#" id="toForgot">Forgot password?</a>
-      </p>
-    </form>
-
-    <form id="fSignup" class="box hide">
-      <p>Create your account with the <b>same email you joined Islam Sales School with</b>.</p>
-      <input class="f" id="sEmail" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
-      <div style="height:10px"></div>
-      <input class="f" id="sPass" type="password" placeholder="Choose a password (8+ characters)" autocomplete="new-password" minlength="8" aria-label="New password" required>
-      <div style="height:12px"></div>
-      <button class="btn" style="width:100%;justify-content:center">Create account →</button>
-      <div class="err" id="sErr" role="alert"></div>
-      <p class="mute" style="font-size:14px;margin:10px 0 0"><a href="#" class="toLogin">Back to log in</a></p>
+      <p class="mute" style="font-size:14px;margin:10px 0 0"><a href="#" id="toForgot">Forgot password?</a> · <a href="#" class="toCode">Back</a></p>
     </form>
 
     <form id="fForgot" class="box hide">
       <p>Enter your email and we’ll send you a link to reset your password.</p>
-      <input class="f" id="fEmail" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+      <input class="f" id="fEmail" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
       <div style="height:12px"></div>
       <button class="btn" style="width:100%;justify-content:center">Send reset link →</button>
       <div class="err" id="fErr" role="alert"></div>
-      <p class="mute" style="font-size:14px;margin:10px 0 0"><a href="#" class="toLogin">Back to log in</a></p>
+      <p class="mute" style="font-size:14px;margin:10px 0 0"><a href="#" class="toCode">Back</a></p>
     </form>
 
     <form id="fReset" class="box hide">
@@ -81,6 +77,7 @@ input.f{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px 
     </form>
 
     <p class="mute" id="gNote" style="font-size:14px;margin-top:20px"></p>
+    <a href="#" id="toCoach" class="mute" style="font-size:13px">Coach login</a>
   </div>
 </section>
 
@@ -268,9 +265,9 @@ a.row:hover{border-color:var(--gold)}
     </div>
     <div class="panel">
       <h3>Students</h3>
-      <p class="mute" style="font-size:14px">Add a student’s email here first. Then they go to the portal, click “Create your account” and use that same email. Only emails on this list can make an account.</p>
-      <form class="form" id="addForm" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr) auto"><input class="f" id="aName" placeholder="Name" aria-label="Student name"><input class="f" id="aEmail" type="email" placeholder="Email" aria-label="Student email"><input class="f" id="aDash" placeholder="Notion dashboard link" aria-label="Dashboard link"><button class="btn sm">Add</button></form>
-      <div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>Email</th><th>Progress</th><th>Dashboard</th><th></th></tr></thead><tbody id="rosterT"></tbody></table></div>
+      <p class="mute" style="font-size:14px">Add a student to get their portal code. They type it on the portal to get in. No email or password needed.</p>
+      <form class="form" id="addForm"><input class="f" id="aName" placeholder="Name" aria-label="Student name"><input class="f" id="aDash" placeholder="Notion dashboard link" aria-label="Dashboard link"><button class="btn sm">Add</button></form>
+      <div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>Code</th><th>Progress</th><th>Dashboard</th><th></th></tr></thead><tbody id="rosterT"></tbody></table></div>
     </div>
     <div class="panel">
       <h3>Module videos</h3>
@@ -386,7 +383,7 @@ $('mDone').onclick=()=>toggle($('mDone').dataset.k);
 // ---------- state ----------
 const cfg=window.ISS_CONFIG||{};
 const sb=(cfg.url&&cfg.key)?createClient(cfg.url,cfg.key):null;
-let session=null,me=null,myEmail='',owner=false,student=null,items={},settings={},roster=[],progAll=[];
+let me=null,owner=false,student=null,code=null,items={},settings={},roster=[],progAll=[];
 
 function show(v){
   const authed=!!student||owner;
@@ -402,7 +399,7 @@ function show(v){
 function route(){
   const h=location.hash.slice(1);
   if(h.startsWith('m-')){const m=MODS.find(x=>x.id===h.slice(2));if(m&&(student||owner)){const same=window._cur===m.id;show('mod');renderMod(m);if(!same)scrollTo(0,0);return}}
-  show(['home','roadmap','admin'].includes(h)?h:'home');
+  show(['home','roadmap','admin'].includes(h)?h:(owner&&!student&&!h?'admin':'home'));
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
@@ -435,28 +432,36 @@ function toggle(k){
   if(!student){toast('Only students can tick things off.');return}
   items={...items};if(items[k])delete items[k];else items[k]=true;
   route();
-  const row={user_id:me,email:myEmail,items,updated_at:new Date().toISOString()};
+  const row={code,items,updated_at:new Date().toISOString()};
   saving=saving.then(async()=>{const {error}=await sb.from('progress').upsert(row);if(error)throw error}).catch(()=>toast('Couldn’t save. Check your connection and try again.'));
   if(k.startsWith('m_')&&items[k])toast('Module complete. Keep going!');
 }
 
-// ---------- login ----------
-const forms=['fLogin','fSignup','fForgot','fReset'];
-const showForm=id=>{forms.forEach(f=>$(f).classList.toggle('hide',f!==id));document.querySelectorAll('#gate .err').forEach(e=>e.textContent='')};
-$('toSignup').onclick=e=>{e.preventDefault();$('sEmail').value=$('lEmail').value;showForm('fSignup')};
+// ---------- entry ----------
+const forms=['fCode','fLogin','fForgot','fReset'];
+const showForm=id=>{forms.forEach(f=>$(f).classList.toggle('hide',f!==id));$('toCoach').classList.toggle('hide',id!=='fCode');document.querySelectorAll('#gate .err').forEach(e=>e.textContent='');$('gNote').textContent=''};
+$('toCoach').onclick=e=>{e.preventDefault();showForm('fLogin')};
 $('toForgot').onclick=e=>{e.preventDefault();$('fEmail').value=$('lEmail').value;showForm('fForgot')};
-document.querySelectorAll('.toLogin').forEach(a=>a.onclick=e=>{e.preventDefault();showForm('fLogin')});
+document.querySelectorAll('.toCode').forEach(a=>a.onclick=e=>{e.preventDefault();showForm('fCode')});
 const busy=(f,on)=>{const b=$(f).querySelector('button');b.disabled=on;b.style.opacity=on?.6:1};
+const normCode=v=>{let c=v.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.startsWith('ISS'))c=c.slice(3);return c?'ISS-'+c:''};
+$('fCode').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const c=normCode($('codeIn').value);if(!c)return;
+  busy('fCode',1);$('cErr').textContent='';
+  try{
+    let {data:{session:s}}=await sb.auth.getSession();
+    if(!s||!s.user.is_anonymous){if(s)await sb.auth.signOut();const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}
+    const {data,error}=await sb.rpc('redeem_code',{c});
+    if(error)throw error;
+    if(!data){$('cErr').textContent='That code isn’t right. Check it with Cam.';busy('fCode',0);return}
+    await load();location.hash='home';route();
+  }catch(err){$('cErr').textContent='Couldn’t check the code. Try again.'}
+  busy('fCode',0);
+});
 $('fLogin').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;busy('fLogin',1);$('lErr').textContent='';
   const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
   busy('fLogin',0);
-  if(error)$('lErr').textContent=/confirm/i.test(error.message)?'Please confirm your email first. Check your inbox.':'That email or password isn’t right.';
-});
-$('fSignup').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;busy('fSignup',1);$('sErr').textContent='';
-  const {data,error}=await sb.auth.signUp({email:$('sEmail').value.trim(),password:$('sPass').value,options:{emailRedirectTo:location.origin}});
-  busy('fSignup',0);
-  if(error){$('sErr').textContent=/database error|roster/i.test(error.message)?'That email isn’t on the student list. Use the email you joined with, or message Cam.':/registered|exists/i.test(error.message)?'You already have an account. Log in instead.':error.message;return}
-  if(!data.session){showForm('fLogin');$('gNote').textContent='Account created. Check your email to confirm it, then log in.'}
+  if(error){$('lErr').textContent='That email or password isn’t right.';return}
+  await load();location.hash='admin';route();
 });
 $('fForgot').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;busy('fForgot',1);
   await sb.auth.resetPasswordForEmail($('fEmail').value.trim(),{redirectTo:location.origin});
@@ -465,63 +470,65 @@ $('fForgot').addEventListener('submit',async e=>{e.preventDefault();if(!sb)retur
 $('fReset').addEventListener('submit',async e=>{e.preventDefault();busy('fReset',1);
   const {error}=await sb.auth.updateUser({password:$('rPass').value});busy('fReset',0);
   if(error){$('rErr').textContent='Couldn’t save that password. Try again.';return}
-  showForm('fLogin');toast('Password updated.');load();
+  showForm('fCode');toast('Password updated.');await load();route();
 });
 $('logout').onclick=async e=>{e.preventDefault();await sb.auth.signOut();location.hash='';location.reload()};
 
 // ---------- admin ----------
+const genCode=()=>'ISS-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
 function renderAdmin(){
   $('discIn').value=settings.discord||'';
-  const byEmail={};progAll.forEach(p=>{if(p.email)byEmail[p.email.toLowerCase()]=p});
+  const byCode={};progAll.forEach(p=>byCode[p.code]=p);
   const rows=[...roster].sort((a,b)=>a.name.localeCompare(b.name));
-  $('rosterT').innerHTML=rows.length?rows.map(r=>{const p=byEmail[r.email.toLowerCase()],n=p?ALL.filter(k=>p.items?.[k]).length:0;
-    return `<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${p?Math.round(n/ALL.length*100)+'% ('+n+'/'+ALL.length+')':'<span class="mute">No account yet</span>'}</td><td>${safe(r.dash)?`<a href="${esc(r.dash)}" target="_blank" rel="noopener">Open</a>`:'<span class="mute">None</span>'}</td><td><button class="btn ghost sm" data-del="${esc(r.email)}">Remove</button></td></tr>`}).join(''):'<tr><td colspan="5" class="mute">No students yet.</td></tr>';
+  $('rosterT').innerHTML=rows.length?rows.map(r=>{const p=byCode[r.code],n=p?ALL.filter(k=>p.items?.[k]).length:0;
+    return `<tr><td>${esc(r.name)}</td><td><b>${esc(r.code)}</b></td><td>${p?Math.round(n/ALL.length*100)+'% ('+n+'/'+ALL.length+')':'<span class="mute">Not started</span>'}</td><td>${safe(r.dash)?`<a href="${esc(r.dash)}" target="_blank" rel="noopener">Open</a>`:'<span class="mute">None</span>'}</td><td><button class="btn ghost sm" data-del="${esc(r.code)}">Remove</button></td></tr>`}).join(''):'<tr><td colspan="5" class="mute">No students yet.</td></tr>';
   $('modAdm').innerHTML=MODS.flatMap(m=>vparts(m).map(v=>`<div class="mrow" style="grid-template-columns:minmax(0,1.2fr) minmax(0,2fr)"><span><b>${esc(v.t===m.title?m.title:m.title+' – '+v.t)}</b><br><small class="mute">Week ${m.w}${settings['vid:'+v.f]?' · custom video':VDEF[v.f]?' · VEED':' · no video yet'}</small></span>
     <input class="f sm" data-vid="${esc(v.f)}" value="${esc(settings['vid:'+v.f]||'')}" placeholder="${VDEF[v.f]?'Using VEED. Paste a new link to replace it':'Paste a YouTube / Bunny / Vimeo / VEED link'}" aria-label="Video link for ${esc(v.t)}"></div>`)).join('');
 }
 async function loadAdmin(){
-  const [r,p]=await Promise.all([sb.from('roster').select('*'),sb.from('progress').select('email,items')]);
+  const [r,p]=await Promise.all([sb.from('roster').select('*'),sb.from('progress').select('code,items')]);
   roster=r.data||[];progAll=p.data||[];if(!$('v-admin').classList.contains('hide'))renderAdmin();
 }
 const setSetting=async(key,value)=>{const {error}=await sb.from('settings').upsert({key,value});if(error)throw error;settings[key]=value};
 $('discForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('discIn').value.trim();
   if(v&&!safe(v)){toast('Use a full https:// link');return}
   try{await setSetting('discord',v);toast('Discord link saved')}catch(err){toast('Couldn’t save')}});
-$('addForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('aName').value.trim(),em=$('aEmail').value.trim().toLowerCase(),d=$('aDash').value.trim();
-  if(!n||!em)return toast('Add a name and an email');if(d&&!safe(d)){toast('Use a full https:// link');return}
-  const {error}=await sb.from('roster').upsert({email:em,name:n,dash:d||null});
-  if(error)return toast('Couldn’t add');$('aName').value=$('aEmail').value=$('aDash').value='';toast(n+' added. They can now create their account.');loadAdmin()});
+$('addForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('aName').value.trim(),d=$('aDash').value.trim();
+  if(!n)return toast('Add a name');if(d&&!safe(d)){toast('Use a full https:// link');return}
+  const c=genCode();const {error}=await sb.from('roster').insert({code:c,name:n,dash:d||null});
+  if(error)return toast('Couldn’t add');$('aName').value=$('aDash').value='';toast(n+' added. Their code is '+c);loadAdmin()});
 $('rosterT').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';return}
-  const {error}=await sb.from('roster').delete().eq('email',b.dataset.del);toast(error?'Couldn’t remove':'Removed');loadAdmin()});
+  const {error}=await sb.from('roster').delete().eq('code',b.dataset.del);toast(error?'Couldn’t remove':'Removed');loadAdmin()});
 $('modAdm').addEventListener('change',async e=>{const f=e.target.dataset.vid;if(f===undefined)return;const v=e.target.value.trim();
   if(v&&!embedUrl(v)){toast('That link isn’t a YouTube, Bunny, Vimeo, VEED or Loom video link');return}
   try{await setSetting('vid:'+f,v);toast(v?'Video saved':'Video reset to default');renderAdmin()}catch(err){toast('Couldn’t save')}});
 
 // ---------- boot ----------
 async function load(){
-  const {data:{session:s}}=await sb.auth.getSession();session=s;
-  if(!s){owner=false;student=null;route();return}
-  me=s.user.id;myEmail=(s.user.email||'').toLowerCase();
-  const [a,r,st,pr]=await Promise.all([
-    sb.from('admins').select('email').eq('email',myEmail).maybeSingle(),
-    sb.from('roster').select('*').eq('email',myEmail).maybeSingle(),
+  owner=false;student=null;code=null;items={};
+  const {data:{session:s}}=await sb.auth.getSession();
+  if(!s){route();return}
+  me=s.user.id;
+  const email=(s.user.email||'').toLowerCase();
+  const [a,st,mem]=await Promise.all([
+    email?sb.from('admins').select('email').eq('email',email).maybeSingle():Promise.resolve({data:null}),
     sb.from('settings').select('*'),
-    sb.from('progress').select('items').eq('user_id',me).maybeSingle()]);
-  owner=!!a.data;student=r.data||null;
+    sb.from('members').select('code').eq('user_id',me).maybeSingle()]);
+  owner=!!a.data;
   settings={};(st.data||[]).forEach(x=>settings[x.key]=x.value);
-  items={...(pr.data?.items||{})};
+  if(mem.data){
+    code=mem.data.code;
+    const [r,pr]=await Promise.all([sb.from('roster').select('*').eq('code',code).maybeSingle(),sb.from('progress').select('items').eq('code',code).maybeSingle()]);
+    student=r.data||null;items={...(pr.data?.items||{})};
+  }
   $('navAdmin').classList.toggle('hide',!owner);
-  if(!owner&&!student){await sb.auth.signOut();showForm('fLogin');$('lErr').textContent='Your email isn’t on the student list. Message Cam.';route();return}
   if(owner)loadAdmin();
   route();
 }
 if(!sb){$('gNote').textContent='The portal isn’t set up yet (missing Supabase settings).';route()}
 else{
-  sb.auth.onAuthStateChange((ev,s)=>{
-    if(ev==='PASSWORD_RECOVERY'){show('gate');showForm('fReset');return}
-    if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(load,0);
-  });
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){show('gate');showForm('fReset')}});
   load();
 }
 }
