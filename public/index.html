@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islam Sales School – Student Portal</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--card:#f6f6f6;--line:#cfcfcf;--ink:#0a0a0a;--mute:#3a3a3a;--gold:#0a0a0a;--ok:#0a0a0a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+a{color:var(--gold)}button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:#0a0a0a;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,a:focus-visible,.tick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.mute{color:var(--mute)}.hide{display:none!important}
+input.f{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.gate{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;background:#fff;color:#0a0a0a}
+.gate .logo{width:92px;height:120px;border-radius:22px;background:#fff;display:grid;place-items:center;margin:0 auto 26px;box-shadow:0 0 0 1px #e4e4e4}
+.gate .logo img{width:62px}
+.gate h1 span{display:block}
+.gate .box{width:min(420px,100%);margin:26px auto 0}
+.gate .err{color:#f19a8a;min-height:1.5em;margin-top:8px}
+.code{text-align:center;letter-spacing:.2em;text-transform:uppercase}
+</style>
+<section id="gate" class="gate">
+  <div>
+    <div class="logo"><img src="logo.png" alt="Islam Sales School logo"></div>
+    <h1>Welcome to <span>Islam Sales School</span></h1>
+    <p class="mute">Your student portal: roadmap, modules and everything you need in one place.</p>
+
+    <form id="fLogin" class="box">
+      <input class="f" id="lEmail" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+      <div style="height:10px"></div>
+      <input class="f" id="lPass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+      <div style="height:12px"></div>
+      <button class="btn" style="width:100%;justify-content:center">Log in →</button>
+      <div class="err" id="lErr" role="alert"></div>
+      <p class="mute" style="font-size:14px;margin:10px 0 0">
+        <a href="#" id="toSignup">First time? Create your account</a> · <a href="#" id="toForgot">Forgot password?</a>
+      </p>
+    </form>
+
+    <form id="fSignup" class="box hide">
+      <p>Create your account with the <b>same email you joined Islam Sales School with</b>.</p>
+      <input class="f" id="sEmail" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+      <div style="height:10px"></div>
+      <input class="f" id="sPass" type="password" placeholder="Choose a password (8+ characters)" autocomplete="new-password" minlength="8" aria-label="New password" required>
+      <div style="height:12px"></div>
+      <button class="btn" style="width:100%;justify-content:center">Create account →</button>
+      <div class="err" id="sErr" role="alert"></div>
+      <p class="mute" style="font-size:14px;margin:10px 0 0"><a href="#" class="toLogin">Back to log in</a></p>
+    </form>
+
+    <form id="fForgot" class="box hide">
+      <p>Enter your email and we’ll send you a link to reset your password.</p>
+      <input class="f" id="fEmail" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+      <div style="height:12px"></div>
+      <button class="btn" style="width:100%;justify-content:center">Send reset link →</button>
+      <div class="err" id="fErr" role="alert"></div>
+      <p class="mute" style="font-size:14px;margin:10px 0 0"><a href="#" class="toLogin">Back to log in</a></p>
+    </form>
+
+    <form id="fReset" class="box hide">
+      <p>Choose a new password.</p>
+      <input class="f" id="rPass" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" aria-label="New password" required>
+      <div style="height:12px"></div>
+      <button class="btn" style="width:100%;justify-content:center">Save new password →</button>
+      <div class="err" id="rErr" role="alert"></div>
+    </form>
+
+    <p class="mute" id="gNote" style="font-size:14px;margin-top:20px"></p>
+  </div>
+</section>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;margin-right:auto;text-decoration:none;color:var(--ink)}
+.top .brand i{width:30px;height:38px;border-radius:7px;background:#fff url(logo.png) center/20px no-repeat;display:block}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}
+.top nav a.on{color:var(--ink);background:var(--card)}
+</style>
+<header class="top hide" id="top"><div class="in">
+  <a class="brand" href="#home"><i></i>Islam Sales School</a>
+  <nav><a href="#home" data-v="home">Home</a><a href="#roadmap" data-v="roadmap">Roadmap</a><a href="#admin" data-v="admin" id="navAdmin" class="hide">Admin</a><a href="#" id="logout">Log out</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ring{display:flex;align-items:center;gap:20px}
+.ring svg{flex:none}
+.big{font-family:"Space Grotesk";font-size:44px;font-weight:700;line-height:1}
+.next{background:#fff;border:2px solid #0a0a0a}
+.homeband{background:#fff;color:#0a0a0a;min-height:calc(100vh - 60px)}
+.hin{max-width:1240px;margin:0 auto;padding:40px 20px 70px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px}
+.hello{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0;color:#0a0a0a;font-weight:600}.hello b{font-weight:800}.hdate{color:#555;font-weight:500;font-size:15px}
+.htitle{font-size:clamp(44px,7vw,84px);line-height:1;margin:18px 0 16px;color:#0a0a0a;letter-spacing:-.02em}.htitle em{font-style:normal;background:#0a0a0a;color:#fff;padding:0 .14em;border-radius:12px}
+.hsub{font-size:19px;color:#333;max-width:620px;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{display:block;border-radius:22px;overflow:hidden;background:#fff;border:1.5px solid #0a0a0a;text-decoration:none;color:#0a0a0a;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.18)}
+.card.wide{grid-column:1/-1}
+.ban{height:170px;display:grid;place-items:center;color:#fff}
+.card.wide .ban{height:200px}
+.ban{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300' viewBox='0 0 900 300'%3E%3Cg fill='none' stroke='%23ffffff'%3E%3Ccircle cx='450' cy='150' r='70' stroke-opacity='.22'/%3E%3Ccircle cx='450' cy='150' r='115' stroke-opacity='.14'/%3E%3Ccircle cx='450' cy='150' r='170' stroke-opacity='.09'/%3E%3Ccircle cx='450' cy='150' r='240' stroke-opacity='.06'/%3E%3Ccircle cx='450' cy='150' r='330' stroke-opacity='.04'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='565' cy='150' r='2.5' fill-opacity='.7'/%3E%3Ccircle cx='330' cy='68' r='2' fill-opacity='.5'/%3E%3Ccircle cx='620' cy='265' r='1.8' fill-opacity='.4'/%3E%3Ccircle cx='280' cy='230' r='1.6' fill-opacity='.35'/%3E%3Ccircle cx='520' cy='37' r='1.5' fill-opacity='.35'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 50% 50%,#3d3d3d 0%,#161616 38%,#000 75%);background-size:cover,cover;background-position:center,center;background-repeat:no-repeat}
+.ban .ico{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.55);box-shadow:0 0 0 10px rgba(255,255,255,.05),0 0 50px rgba(255,255,255,.35);transition:transform .25s,box-shadow .25s}
+.card:hover .ico{transform:scale(1.06);box-shadow:0 0 0 12px rgba(255,255,255,.07),0 0 70px rgba(255,255,255,.5)}
+.ban svg{width:44px;height:44px;stroke-width:1.8;filter:drop-shadow(0 0 10px rgba(255,255,255,.7))}
+.cb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-top:1.5px solid #0a0a0a}
+.cb b{display:block;font-family:"Space Grotesk";font-size:24px}.cb span{color:#444;font-size:16px}.cb i{font-style:normal;font-size:26px;color:#0a0a0a}
+.hr{display:grid;gap:18px;align-content:start}
+.sp{background:#fff;border:1.5px solid #0a0a0a;border-radius:22px;padding:22px}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:16px}.sh b{display:block;font-family:"Space Grotesk";font-size:20px}.sh small{color:#555}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#0a0a0a;color:#fff;flex:none}
+.sp .ring{display:flex;gap:16px;align-items:center}.sp .big{font-size:36px;color:#0a0a0a}#hCount{color:#555;font-size:14px}
+.nt{font-family:"Space Grotesk";font-size:19px;font-weight:700;margin:0;color:#0a0a0a}.nw{color:#555;margin:4px 0 14px;font-size:14px}
+.hbtn{background:#0a0a0a!important;color:#fff!important;width:100%;justify-content:center}
+.dn{margin:0;padding-left:18px;color:#222;display:grid;gap:6px}
+@media(max-width:960px){.hin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.ban{height:130px}.card.wide .ban{height:150px}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:10px;min-height:340px;text-decoration:none;color:#0a0a0a;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:#0a0a0a}
+.tile b{font-family:"Space Grotesk";font-size:26px}.tile>span{font-size:16px;color:#333}
+.tile .go{margin-top:auto;font-weight:700;color:#0a0a0a}
+.tile.dark{background:#0a0a0a;color:#fff;border-color:#0a0a0a}.tile.dark>span{color:#ddd}.tile.dark .go{color:#fff}
+.tile .ring{display:flex;gap:12px;align-items:center}.tile .big{font-size:28px;font-weight:800}
+.tile .nx{background:#1c1c1c;border-radius:14px;padding:12px;display:grid;gap:2px}.tile .nx small{color:#aaa}
+@media(max-width:860px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.lk{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .15s,border-color .15s}
+.lk{background:#fff}.lk:hover{transform:translateY(-2px);border-color:#0a0a0a}
+.lk b{display:block;font-family:"Space Grotesk";font-size:18px;margin:8px 0 2px}
+.lk svg{color:var(--gold)}
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;color:var(--ink)}
+.bar{height:8px;border-radius:9px;background:#e4e4e4;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#0a0a0a;border-radius:9px}
+@media(max-width:760px){.hero,.links,.weeks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-home" class="hide homeband">
+ <div class="hin">
+  <div class="hl">
+   <p class="hello"><span>✦ Assalamu alaikum, <b id="hName">Student</b></span><span id="hDate" class="hdate"></span></p>
+   <h1 class="htitle">Your <em>ISS</em> Portal</h1>
+   <p class="hsub">Everything you need on your journey to halal income: your roadmap, the community, and your own dashboard.</p>
+   <div class="cards">
+    <a class="card wide" href="#roadmap"><div class="ban b1"><span class="ico"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span></div><div class="cb"><div><b>Roadmap</b><span>Your modules and checkpoints, week by week</span></div><i>›</i></div></a>
+    <a class="card" id="lDisc" href="#home"><div class="ban b2"><span class="ico"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div class="cb"><div><b>Community</b><span id="lDiscS">Live calls, wins and feedback on your videos</span></div><i>↗</i></div></a>
+    <a class="card" id="lDash" href="#home"><div class="ban b3"><span class="ico"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span></div><div class="cb"><div><b>Your Dashboard</b><span id="lDashS">Action items, client tracking and commissions</span></div><i>↗</i></div></a>
+   </div>
+  </div>
+  <aside class="hr">
+   <div class="sp">
+    <div class="sh"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span><div><b>Your Progress</b><small>Across your whole roadmap</small></div></div>
+    <div class="ring"><svg width="84" height="84" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#e6e6e6" stroke-width="10"/><circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#0a0a0a" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 48 48)"/></svg><div><div class="big" id="hPct">0%</div><div id="hCount">of your roadmap done</div></div></div>
+   </div>
+   <div class="sp">
+    <div class="sh"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg></span><div><b>Up Next</b><small>Pick up where you left off</small></div></div>
+    <p class="nt" id="nTitle">Welcome to Islam Sales School</p><p class="nw" id="nWeek"></p>
+    <a class="btn hbtn" id="nGo" href="#home">Continue →</a>
+   </div>
+   <div class="sp">
+    <div class="sh"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><b>Daily Non-Negotiables</b><small>Every single day</small></div></div>
+    <ul class="dn"><li>Pray all 5 salah on time</li><li>Adhkar as-sabah after Fajr</li><li>Your calendared training block</li><li>Check your action items after every 1:1</li></ul>
+   </div>
+  </aside>
+ </div>
+ <div class="hide"><div id="hWeeks"></div></div>
+</main>
+
+<style>
+.wkHead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:34px 0 10px}
+.fin{background:#fff;border:1px solid #0a0a0a;border-left-width:4px;color:#0a0a0a;border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none}
+a.row:hover{border-color:var(--gold)}
+.row .t{flex:1;font-weight:700;font-size:17px;color:#000}.row .t small{display:block;color:#333;font-weight:500;font-size:15px;margin-top:2px}
+.tick{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid #000;background:#fff;display:grid;place-items:center;cursor:pointer;color:transparent;padding:0}
+.tick.on{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+.sec{font-size:15px;color:#000;font-weight:800;margin:20px 0 8px}
+.chip{font-size:14px;color:#000;font-weight:700;white-space:nowrap}
+</style>
+<main id="v-roadmap" class="wrap hide">
+  <h1>Your roadmap</h1>
+  <p class="mute">Weeks 1 to 3 take you from your first module to applying for setter roles. Open each module, watch the video, do the action items at the end of the doc, post them in Discord, then tick it off.</p>
+  <div id="rWeeks"></div>
+</main>
+
+<style>
+.mod{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:16px}
+.vid{border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9;display:grid;place-items:center;text-align:center}
+.vid video{width:100%;height:100%;display:block}
+.sop{display:flex;gap:14px;align-items:center;background:#fff;color:#0a0a0a;border:1px solid #0a0a0a;border-radius:16px;padding:18px;margin-top:16px;text-decoration:none}
+.sop .pg{width:46px;height:58px;border-radius:6px;background:#0a0a0a;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.side ol{padding-left:20px;margin:6px 0}.side li{margin:6px 0;font-weight:600;color:#000}
+.done{width:100%;justify-content:center;margin-top:10px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+@media(max-width:760px){.mod{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.prog{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+#mPct{font-size:30px;font-weight:800;color:#0a0a0a}.pbar{grid-column:1/-1;height:8px;border-radius:9px;background:#eee;overflow:hidden}.pbar i{display:block;height:100%;background:#0a0a0a;width:0}
+.vtitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:12px}.vtitle b{font-size:20px;color:#000}
+.vlist{display:grid;gap:8px;max-height:78vh;overflow:auto;padding-right:4px}
+.vi{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;color:#000;text-decoration:none}
+.vi:hover{border-color:var(--gold)}.vi.cur{background:#0a0a0a;color:#fff;border-color:#0a0a0a}.vi.cur small{color:#ddd}
+.vi .no{flex:none;width:34px;height:34px;border-radius:10px;background:#f1f1f1;color:#000;display:grid;place-items:center;font-weight:800}.vi.cur .no{background:#fff}
+.vi .tt{font-weight:700;font-size:15px;line-height:1.3}.vi small{display:block;font-weight:500;color:#555;margin-top:3px}
+</style>
+<main id="v-mod" class="wrap hide">
+  <a href="#roadmap" class="mute" style="text-decoration:none">← Roadmap</a>
+  <p class="sec" id="mSec" style="margin-top:18px"></p>
+  <h1 id="mTitle"></h1>
+  <p id="mDesc" style="font-size:18px;font-weight:600;color:#1a1a1a"></p>
+  <div class="prog"><div><b>Your progress in this section</b><br><small class="mute" id="mPS"></small></div><span id="mPct">0%</span><div class="pbar"><i id="mBar"></i></div></div>
+  <div class="mod">
+    <div>
+      <div class="vid" id="mVid"></div>
+      <div class="vtitle"><b id="mVT"></b><span class="mute" id="mVD"></span></div>
+      <a class="sop" id="mSop" target="_blank" rel="noopener"><span class="pg">DOC</span><span><b id="mSopT">Open the doc</b><br><small>Opens the full module doc. Action items are at the end.</small></span></a>
+      <div id="mDocs" class="hide" style="display:grid;gap:8px;margin-top:10px"></div>
+      <div class="panel" style="margin-top:16px">
+        <h3>How to complete this module</h3>
+        <ol style="padding-left:20px"><li>Watch the video.</li><li>Read the doc and keep it as your reference.</li><li>Open the fill-in Google Doc, click “Make a copy”, and complete the action items in your copy.</li><li>Post your work in Discord for feedback.</li></ol>
+        <button class="btn done" id="mDone">Mark module complete</button>
+        <p class="mute" id="mSaved" style="font-size:14px;text-align:center;margin:8px 0 0"></p>
+      </div>
+    </div>
+    <div class="side">
+      <p class="sec" id="mListH" style="margin-top:0"></p>
+      <div class="vlist" id="mList"></div>
+    </div>
+  </div>
+  <div class="pn"><a class="btn ghost" id="mPrev">← Previous</a><a class="btn ghost" id="mNext">Next →</a></div>
+</main>
+
+<style>
+.adm{display:grid;gap:18px}
+.adm table{width:100%;border-collapse:collapse;font-size:15px}
+.adm td,.adm th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.adm th{color:var(--mute);font-weight:500}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.mrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sm{min-height:38px;padding:0 12px;font-size:14px}
+@media(max-width:760px){.form,.mrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-admin" class="wrap hide">
+  <h1>Coach admin</h1>
+  <p class="mute">Only you see this page. Add students, set the Discord link, and add module videos.</p>
+  <div class="adm">
+    <div class="panel">
+      <h3>Community link</h3>
+      <form class="form" id="discForm" style="grid-template-columns:minmax(0,1fr) auto"><input class="f" id="discIn" placeholder="https://discord.gg/..." aria-label="Discord invite link"><button class="btn sm">Save</button></form>
+    </div>
+    <div class="panel">
+      <h3>Students</h3>
+      <p class="mute" style="font-size:14px">Add a student’s email here first. Then they go to the portal, click “Create your account” and use that same email. Only emails on this list can make an account.</p>
+      <form class="form" id="addForm" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr) auto"><input class="f" id="aName" placeholder="Name" aria-label="Student name"><input class="f" id="aEmail" type="email" placeholder="Email" aria-label="Student email"><input class="f" id="aDash" placeholder="Notion dashboard link" aria-label="Dashboard link"><button class="btn sm">Add</button></form>
+      <div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>Email</th><th>Progress</th><th>Dashboard</th><th></th></tr></thead><tbody id="rosterT"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>Module videos</h3>
+      <p class="mute" style="font-size:14px">Paste a YouTube (unlisted is fine), Bunny Stream, Vimeo or VEED link for each video. It plays inside the module.</p>
+      <div id="modAdm"></div>
+    </div>
+  </div>
+</main>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0a0a0a;color:#fff;border:1px solid #0a0a0a;padding:10px 16px;border-radius:12px;display:none;z-index:9"></div>
+
+<script src="config.js"></script>
+<script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";
+{
+const C = [
+ {w:1,title:'Week 1 – Foundations',fin:'Onboarded, Start Here done and the first half of the framework learnt.',
+  secs:[
+   {name:'Start Here',mods:[
+    ['welcome','Start Here','How the program works and how to get the most from it.'],
+    ['remote-sales','Remote Sales Explained','Setting vs closing, B2B vs B2C, and where you fit.'],
+    ['standards','Standards for Success','The standard we hold you to, on and off the phone.']]},
+   {name:'How to Be a Setter',mods:[
+    ['opener','The Opener','The first 30 seconds. Drill it 50 to 100 times.'],
+    ['fact-finding','Fact Finding','The 4 question sequence, then surface-level fact finding.'],
+    ['qualification','Qualification as a Setter','Intent and financial qualification, the half-down rule.']]}],
+  tasks:[['w1a','Welcome video watched and introduced yourself in Discord'],['w1b','Prep form submitted and game plan call done'],['w1c','Client Audit Sheet filled in'],['w1d','Opener drilled 50–100 times, video sent to Cam'],['w1e','Action item videos for each module posted in the group']]},
+ {w:2,title:'Week 2 – Framework mastered',fin:'Certification passed and setter applications going out every day.',
+  secs:[{name:'How to Be a Setter',mods:[
+    ['time-frame','Time Frame & Pre-Handle','Stretch the gap and handle limiting beliefs before they come up.'],
+    ['prehandle-sequence','The Pre-Handling Objections Sequence','From the trigger question to the reframe: find the real limiting belief and reframe it.'],
+    ['goals-info-gap','Goals & The Information Gap','Name the outcome, find the gap, and show the missing piece.'],
+    ['reframes','Phone Setting Reframes','Turn what they believe into a reason to take the call.'],
+    ['edify-lock-in','How to Set and Lock Down the Appointment','Build up the closer and book a call that shows.'],
+    ['objections','Objections as a Setter','Knee-jerk reactions at the start, and real objections around booking.'],
+    ['full-framework','The Full Setting Framework','The whole call from speed to lead to the lockdown, in one walkthrough.']]}],
+  tasks:[['w2a','Full framework written out 10 times and a solo roleplay posted'],['w2b','Certification roleplay passed on a 1:1'],['w2c','15-minute setting setup call done with Jai'],['w2d','Setter profile set up: Loom intro, CV, proof doc'],['w2e','Applying to setter roles from the job board by the end of the week']]},
+ {w:3,title:'Week 3 – Applying and interviews',fin:'200 applications sent and interviews booked.',
+  secs:[{name:'How to Be a Setter',mods:[
+    ['workflow','Work and Setting Structure','Fit training around your job, then hit your numbers once you are on an offer.'],
+    ['pipeline','Pipeline Management as a Setter','Organise every lead, label your CRM and work closest to the money first.'],
+    ['follow-ups-rga','Follow-Ups','Get their attention, be relentless, stay detached, and get them back on the calendar.'],
+    ['setter-closer','The Setter–Closer Relationship','Find the best closers and build the partnership that makes you money.']]},
+   {name:'Placement',mods:[
+    ['art-of-the-loom','The Art of the Loom','Your setup and how to show competence on camera.'],
+    ['loom-framework','The Loom Framework','Hook, who you are, receipts, link to the offer, close.','art-of-the-loom'],
+    ['job-board','How to Use the Job Board','Finding the right roles every day, and getting in first.','art-of-the-loom'],
+    ['how-to-apply','How to Apply','Custom Looms, forms, follow-ups and 40 to 60 applications a day.','art-of-the-loom'],
+    ['interview-prep','Interview Preparation','Clean profile, proof, research and funnel hacking: show up as a top performer.']]}],
+  tasks:[['w3a','30+ applications a day from the job board, 200 total'],['w3b','Every Loom application followed up within 48 hours'],['w3c','Interview prep done with Jai'],['w3d','Interviews completed using the interview SOP']]}
+];
+const VIDS={'pipeline':[{t:'Pipeline Management as a Setter',d:1160,f:'pipeline',n:2}],'follow-ups-rga':[{t:'Follow-Ups',d:1166,f:'follow-ups-rga',n:2}],'setter-closer':[{t:'The Setter–Closer Relationship',d:715,f:'setter-closer',n:1}],'interview-prep':[{t:'Interview Preparation',d:1015,f:'interview-prep',n:2}],'welcome':[{t:'Start Here',d:296,f:'welcome',n:1}],'remote-sales':[{t:'Remote Sales Explained',d:1266,f:'remote-sales',n:2}],'standards':[{t:'Standards for Success',d:1235,f:'standards',n:2}],'opener':[{t:'The Opener',d:1021,f:'opener',n:2}],'fact-finding':[{t:'Part 1: The 4 Question Sequence',d:1277,f:'ff-4q',n:2},{t:'Part 2: Surface Level Fact Finding',d:779,f:'ff-surface',n:2}],'qualification':[{t:'Qualification as a Setter',d:790,f:'qualification',n:2}],'time-frame':[{t:'Time Frame & Pre-Handle',d:1069,f:'time-frame',n:2}],'goals-info-gap':[{t:'Goals & The Information Gap',d:989,f:'goals-info-gap',n:2}],'reframes':[{t:'Phone Setting Reframes',d:1111,f:'reframes',n:2}],'edify-lock-in':[{t:'How to Set and Lock Down the Appointment',d:725,f:'edify-lock-in',n:2}],'objections':[{t:'Objections as a Setter',d:1999,f:'objections',n:3}],'full-framework':[{t:'The Full Setting Framework',d:1768,f:'full-framework',n:3}],'workflow':[{t:'Work and Setting Structure',d:1070,f:'workflow',n:2}],'art-of-the-loom':[{t:'The Art of the Loom',d:1174,f:'art-of-the-loom',n:2}],'loom-framework':[{t:'The Loom Framework',d:802,f:'loom-framework',n:2}],'job-board':[{t:'How to Use the Job Board',d:224,f:'job-board',n:1}],'how-to-apply':[{t:'How to Apply',d:587,f:'how-to-apply',n:1}]};
+const DOCX={pipeline:[['pipeline','Pipeline Management as a Setter']],'follow-ups-rga':[['follow-ups-rga','Follow-Ups']],'setter-closer':[['setter-closer','The Setter–Closer Relationship']],'interview-prep':[['interview-prep','Interview Preparation']],'prehandle-sequence':[['prehandle','The Pre-Handling Objections Sequence']],welcome:[['welcome','Start Here']],'remote-sales':[['remote-sales','Remote Sales Explained']],standards:[['standards','Standards for Success']],opener:[['opener','The Opener']],'fact-finding':[['fact-finding-1','Part 1: The 4 Question Sequence'],['fact-finding-2','Part 2: Surface Level Fact Finding']],qualification:[['qualification','Qualification']],'time-frame':[['time-frame','Time Frame & Pre-Handle']],'goals-info-gap':[['goals-info-gap','Goals & The Information Gap']],reframes:[['reframes','Reframes']],'edify-lock-in':[['edify-lock-in','Edify & Lock In the Appointment']],objections:[['objections','Objections as a Setter']],'full-framework':[['full-framework','The Full Setting Framework']],workflow:[['workflow','Setting Workflow']],'art-of-the-loom':[['art-of-the-loom','The Art of the Loom']],'loom-framework':[['art-of-the-loom','The Art of the Loom']],'job-board':[['art-of-the-loom','The Art of the Loom']],'how-to-apply':[['art-of-the-loom','The Art of the Loom']]};
+const GD={pipeline:'1_srIxmICvoi7lMH8ISHBIYILmi94ehsto2dFm1f-TqI','follow-ups-rga':'1SBsuT22QEJTQAPfGxaaXcUxOvVr5IvChZQxf8cSOshY','setter-closer':'1jKYFHMLgCw1FJMga668bDA0rsiNP0OG-YK8xzmBz56k','interview-prep':'1q6ThefiCrCMvATySI6Pgjx8ZR3_jMTh9ysLaNYOFgsE',prehandle:'1sCYa_FAK_95pEUT6ofCrmRmLVrx-VeEvZzQCUOykEjw',welcome:'1z_EE0xsQtm4U2TpmN9lNxstvrNqsoaIKnAnuvr7meis','remote-sales':'1qW8nV22YtxriItJcPRJcY1ixfVFr1qaXe87NHmsFwDw',standards:'1uEY5D4NbMpfnsd3tedYXrRePP6G_383jTM-CN_g1tTc',opener:'13J7F1XcmM8iAeNokbHysYBibFJZvi2Ys_i0EayJmhww','fact-finding-1':'1ZtsQzH_eTWkkEqy4_ohAOh4VSF49gR-V6MmoHstpoWA','fact-finding-2':'1X9HesWY4t7fh-00BhA_fXttQF_Wu1bo7vSRHC_VBOBQ',qualification:'14EYQ8HnTExKFpTGMoFvIRxjs9Lvsiz50PvW1Kt0-jUs','time-frame':'1PYVMgIcDtITKG3MKmdd3g5to8aJuJkcG7pubrvAKSAY','goals-info-gap':'1gGDrEFKiTYcoBScUX4XSf_9pE1fBOn3O1VkdhkBUj1o',reframes:'1fe4h8E6wQIfWQQcuDchKNOmHAkUpVenPxX0nB8asSE4','edify-lock-in':'1SwOEjwrRDpAdEx8rVTEL4lx7TZkeQ2ryG4M5zU2J3Ak',objections:'1_uASuH46DQ-QVcB1BRhYdss_Lvx8Fw05yPzNAdgv66o','full-framework':'1ofuDODbRTMrn6MH-EdhDVY4waXW4I1fbK_Mo-P42nAg',workflow:'1q6BBxTLJ29u4mm_t1hlbNSKIAZmDnPQlt9YVZtcvthM','art-of-the-loom':'1DhS9Dij_U1UKoRqt5qTWSluuHTy_Q4lTBoDI5LJfRHc'};
+const MODS=[];C.forEach(w=>w.secs.forEach(s=>s.mods.forEach(m=>MODS.push({id:m[0],title:m[1],desc:m[2],sop:m[3]||m[0],w:w.w,sec:s.name}))));
+const ALL=[...MODS.map(m=>'m_'+m.id),...C.flatMap(w=>w.tasks.map(t=>'t_'+t[0]))];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)};
+const CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg>';
+
+
+// ---------- videos ----------
+// Default videos (VEED). Cam can override any of these, or add missing ones, from the admin page.
+const VDEF={welcome:'https://www.veed.io/view/7e3537c1-ad5d-4415-9c80-7256d99121b4','remote-sales':'https://veed.io/view/beee6a56-a1b5-46c1-b611-826da86b3372',standards:'https://veed.io/view/53a535ff-ed2a-48c6-a230-a8bf123a7154',opener:'https://veed.io/view/a16e2f5b-d152-4e55-b8d1-99fdced19207','ff-4q':'https://veed.io/view/17f2d964-d03e-472d-94dc-c07098b8c69f','ff-surface':'https://veed.io/view/bc6c139e-468d-4b0d-beae-c9063f6224d8',qualification:'https://veed.io/view/117652bf-4950-4f8e-aab2-3b1d278b4df3','time-frame':'https://veed.io/view/198b3890-39e8-457b-9636-40e6867d9dc9','goals-info-gap':'https://veed.io/view/43b2eba3-c0bf-4c89-a623-21bb5c386c60',reframes:'https://veed.io/view/12367b6b-ce40-4dc8-929f-e9a29e388dd7','edify-lock-in':'https://veed.io/view/ce64ebdb-a4b6-4149-b159-a6d3cff0be0e','art-of-the-loom':'https://veed.io/view/1fd8c036-ff0a-490b-900c-d0cf0465b551','loom-framework':'https://veed.io/view/434458fe-7751-473e-88ae-da56f909d011','job-board':'https://veed.io/view/346259da-a4c6-448c-80a5-2ffd7c2b0f43','how-to-apply':'https://veed.io/view/428065c0-d2b1-45e1-987c-1621937f41e3','prehandle-sequence':'https://veed.io/view/d005fce3-771f-4ae9-a1e3-2948ec2188e8'};
+// Every video slot: modules with several parts have one slot per part.
+const vparts=m=>VIDS[m.id]?VIDS[m.id].map(v=>({f:v.f,t:v.t,d:v.d})):[{f:m.id,t:m.title,d:0}];
+const vurl=f=>settings['vid:'+f]||VDEF[f]||'';
+function embedUrl(u){
+  if(!u)return '';
+  let m;
+  if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/)))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&modestbranding=1';
+  if((m=u.match(/veed\.io\/(?:view|embed)\/([0-9a-f-]{36})/)))return 'https://www.veed.io/embed/'+m[1];
+  if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))return 'https://player.vimeo.com/video/'+m[1]+(m[2]?'?h='+m[2]:'');
+  if((m=u.match(/loom\.com\/(?:share|embed)\/([0-9a-f]{32})/)))return 'https://www.loom.com/embed/'+m[1];
+  if(/^https:\/\/(iframe|player)\.mediadelivery\.net\//.test(u))return u.replace('/play/','/embed/');
+  return '';
+}
+const fmt=d=>Math.floor(d/60)+'m '+(d%60)+'s';
+function showVideo(m,k){
+  const ps=vparts(m),v=ps[k]||ps[0],src=embedUrl(vurl(v.f));
+  $('mVT').textContent=v.t;$('mVD').textContent=v.d?'⏱ '+fmt(v.d):'';
+  document.querySelectorAll('#mList [data-v]').forEach(x=>x.classList.toggle('cur',x.dataset.v===m.id+':'+k));
+  $('mVid').innerHTML=src?`<iframe src="${esc(src)}" title="${esc(v.t)}" style="width:100%;height:100%;border:0;display:block" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
+    :'<div style="padding:24px" class="mute">Video coming soon. Start with the doc below.</div>';
+}
+function renderList(m){
+  const list=[];MODS.filter(x=>x.sec===m.sec).forEach(x=>{const ps=vparts(x);ps.forEach((v,k)=>list.push({m:x,k,t:ps.length>1?x.title+' – '+v.t:v.t,d:v.d}))});
+  $('mListH').textContent=m.sec+' · videos ('+list.length+')';
+  $('mList').innerHTML=list.map((x,i)=>`<a class="vi${x.m.id===m.id&&x.k===0?' cur':''}" data-v="${x.m.id}:${x.k}" href="#m-${x.m.id}"><span class="no">${i+1}</span><span class="tt">${esc(x.t)}<small>${x.d?'⏱ '+fmt(x.d)+' · Video':'Video'}${items['m_'+x.m.id]?' · ✓ done':''}</small></span></a>`).join('');
+  const ms=MODS.filter(x=>x.sec===m.sec),dn=ms.filter(x=>items['m_'+x.id]).length,pc=Math.round(dn/ms.length*100);
+  $('mPct').textContent=pc+'%';$('mBar').style.width=pc+'%';$('mPS').textContent=dn+' of '+ms.length+' modules complete';
+}
+$('mList').addEventListener('click',e=>{const a=e.target.closest('[data-v]');if(!a)return;const [id,k]=a.dataset.v.split(':');const m=MODS.find(x=>x.id===id);if(m&&location.hash==='#m-'+id){e.preventDefault();showVideo(m,+k)}});
+function renderMod(m){
+  const i=MODS.indexOf(m);
+  $('mSec').textContent='Week '+m.w+' · '+m.sec;$('mTitle').textContent=m.title;$('mDesc').textContent=m.desc;
+  if(window._cur!==m.id)showVideo(m,0);
+  renderList(m);window._cur=m.id;
+  $('mSop').href='sops/'+m.sop+'.pdf';
+  $('mSopT').textContent='Open the doc: '+m.title;
+  const dx=(DOCX[m.id]||[]).filter(d=>GD[d[0]]);$('mDocs').classList.toggle('hide',!dx.length);
+  $('mDocs').innerHTML=dx.map(d=>`<a class="btn ghost" style="justify-content:flex-start" href="https://docs.google.com/document/d/${GD[d[0]]}/copy" target="_blank" rel="noopener">📄 Open the fill-in Google Doc${dx.length>1?': '+esc(d[1]):''} ↗</a>`).join('');
+  const on=!!items['m_'+m.id];$('mDone').textContent=on?'✓ Completed (tap to undo)':'Mark module complete';$('mDone').dataset.k='m_'+m.id;
+  $('mDone').classList.toggle('ghost',on);$('mSaved').textContent=student?'':'Preview mode: you are signed in as the coach.';
+  const pv=MODS[i-1],nx=MODS[i+1];
+  $('mPrev').classList.toggle('hide',!pv);if(pv)$('mPrev').href='#m-'+pv.id;
+  $('mNext').classList.toggle('hide',!nx);if(nx){$('mNext').href='#m-'+nx.id;$('mNext').textContent='Next: '+nx.title+' →'}
+}
+$('mDone').onclick=()=>toggle($('mDone').dataset.k);
+
+// ---------- state ----------
+const cfg=window.ISS_CONFIG||{};
+const sb=(cfg.url&&cfg.key)?createClient(cfg.url,cfg.key):null;
+let session=null,me=null,myEmail='',owner=false,student=null,items={},settings={},roster=[],progAll=[];
+
+function show(v){
+  const authed=!!student||owner;
+  if(!authed&&v!=='gate')v='gate';
+  if(v==='admin'&&!owner)v='home';
+  ['gate','v-home','v-roadmap','v-mod','v-admin'].forEach(id=>$(id).classList.add('hide'));
+  $('top').classList.toggle('hide',v==='gate');
+  document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='mod'&&a.dataset.v==='roadmap')));
+  if(v==='gate'){$('gate').classList.remove('hide');return}
+  $('v-'+v).classList.remove('hide');
+  ({home:renderHome,roadmap:renderRoad,admin:renderAdmin})[v]?.();
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('m-')){const m=MODS.find(x=>x.id===h.slice(2));if(m&&(student||owner)){const same=window._cur===m.id;show('mod');renderMod(m);if(!same)scrollTo(0,0);return}}
+  show(['home','roadmap','admin'].includes(h)?h:'home');
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+const doneN=()=>ALL.filter(k=>items[k]).length;
+const keysOf=w=>[...w.secs.flatMap(s=>s.mods.map(m=>'m_'+m[0])),...w.tasks.map(t=>'t_'+t[0])];
+function renderHome(){
+  $('hName').textContent=student?.name||(owner?'Cam (student view preview)':'Student');
+  const n=doneN(),p=Math.round(n/ALL.length*100);
+  $('hPct').textContent=p+'%';$('hCount').textContent=n+' of '+ALL.length+' steps done';
+  $('hDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('ringArc').setAttribute('stroke-dasharray',(p*2.513).toFixed(1)+' 252');
+  const nx=MODS.find(m=>!items['m_'+m.id]);
+  if(nx){$('nTitle').textContent=nx.title;$('nWeek').textContent='Week '+nx.w+' · '+nx.sec;$('nGo').href='#m-'+nx.id;$('nGo').textContent='Continue →'}
+  else{$('nTitle').textContent='Every module done. MashaAllah!';$('nWeek').textContent='Keep applying and post your wins in Discord.';$('nGo').href='#roadmap';$('nGo').textContent='See roadmap'}
+  const d=safe(student?.dash),c=safe(settings.discord);
+  $('lDash').href=d||'#home';$('lDash').target=d?'_blank':'';$('lDashS').textContent=d?'Action items, client tracking and commissions':'Appears here once Cam links it';
+  $('lDisc').href=c||'#home';$('lDisc').target=c?'_blank':'';$('lDiscS').textContent=c?'Live calls, wins and feedback on your videos':'Link coming soon';
+}
+function renderRoad(){
+  $('rWeeks').innerHTML=C.map(w=>{const ks=keysOf(w),dn=ks.filter(k=>items[k]).length;
+    return `<div class="wkHead"><h2 style="margin:0">${esc(w.title)}</h2><span class="chip">${dn} of ${ks.length} done</span></div>
+    <p class="fin"><b>Finish line:</b> ${esc(w.fin)}</p>
+    ${w.secs.map(s=>`<p class="sec">${esc(s.name)}</p><div class="list">${s.mods.map(m=>`<a class="row" href="#m-${m[0]}"><span class="tick ${items['m_'+m[0]]?'on':''}" aria-hidden="true">${CHECK}</span><span class="t">${esc(m[1])}<small>${esc(m[2])}</small></span><span class="chip">Open →</span></a>`).join('')}</div>`).join('')}
+    <p class="sec">Checkpoints</p><div class="list">${w.tasks.map(t=>`<div class="row"><button class="tick ${items['t_'+t[0]]?'on':''}" data-k="t_${t[0]}" aria-pressed="${!!items['t_'+t[0]]}" aria-label="Tick off: ${esc(t[1])}">${CHECK}</button><span class="t">${esc(t[1])}</span></div>`).join('')}</div>`}).join('');
+}
+$('rWeeks').addEventListener('click',e=>{const b=e.target.closest('button.tick');if(b)toggle(b.dataset.k)});
+
+let saving=Promise.resolve();
+function toggle(k){
+  if(!student){toast('Only students can tick things off.');return}
+  items={...items};if(items[k])delete items[k];else items[k]=true;
+  route();
+  const row={user_id:me,email:myEmail,items,updated_at:new Date().toISOString()};
+  saving=saving.then(async()=>{const {error}=await sb.from('progress').upsert(row);if(error)throw error}).catch(()=>toast('Couldn’t save. Check your connection and try again.'));
+  if(k.startsWith('m_')&&items[k])toast('Module complete. Keep going!');
+}
+
+// ---------- login ----------
+const forms=['fLogin','fSignup','fForgot','fReset'];
+const showForm=id=>{forms.forEach(f=>$(f).classList.toggle('hide',f!==id));document.querySelectorAll('#gate .err').forEach(e=>e.textContent='')};
+$('toSignup').onclick=e=>{e.preventDefault();$('sEmail').value=$('lEmail').value;showForm('fSignup')};
+$('toForgot').onclick=e=>{e.preventDefault();$('fEmail').value=$('lEmail').value;showForm('fForgot')};
+document.querySelectorAll('.toLogin').forEach(a=>a.onclick=e=>{e.preventDefault();showForm('fLogin')});
+const busy=(f,on)=>{const b=$(f).querySelector('button');b.disabled=on;b.style.opacity=on?.6:1};
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;busy('fLogin',1);$('lErr').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+  busy('fLogin',0);
+  if(error)$('lErr').textContent=/confirm/i.test(error.message)?'Please confirm your email first. Check your inbox.':'That email or password isn’t right.';
+});
+$('fSignup').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;busy('fSignup',1);$('sErr').textContent='';
+  const {data,error}=await sb.auth.signUp({email:$('sEmail').value.trim(),password:$('sPass').value,options:{emailRedirectTo:location.origin}});
+  busy('fSignup',0);
+  if(error){$('sErr').textContent=/database error|roster/i.test(error.message)?'That email isn’t on the student list. Use the email you joined with, or message Cam.':/registered|exists/i.test(error.message)?'You already have an account. Log in instead.':error.message;return}
+  if(!data.session){showForm('fLogin');$('gNote').textContent='Account created. Check your email to confirm it, then log in.'}
+});
+$('fForgot').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;busy('fForgot',1);
+  await sb.auth.resetPasswordForEmail($('fEmail').value.trim(),{redirectTo:location.origin});
+  busy('fForgot',0);showForm('fLogin');$('gNote').textContent='If that email has an account, a reset link is on its way.';
+});
+$('fReset').addEventListener('submit',async e=>{e.preventDefault();busy('fReset',1);
+  const {error}=await sb.auth.updateUser({password:$('rPass').value});busy('fReset',0);
+  if(error){$('rErr').textContent='Couldn’t save that password. Try again.';return}
+  showForm('fLogin');toast('Password updated.');load();
+});
+$('logout').onclick=async e=>{e.preventDefault();await sb.auth.signOut();location.hash='';location.reload()};
+
+// ---------- admin ----------
+function renderAdmin(){
+  $('discIn').value=settings.discord||'';
+  const byEmail={};progAll.forEach(p=>{if(p.email)byEmail[p.email.toLowerCase()]=p});
+  const rows=[...roster].sort((a,b)=>a.name.localeCompare(b.name));
+  $('rosterT').innerHTML=rows.length?rows.map(r=>{const p=byEmail[r.email.toLowerCase()],n=p?ALL.filter(k=>p.items?.[k]).length:0;
+    return `<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${p?Math.round(n/ALL.length*100)+'% ('+n+'/'+ALL.length+')':'<span class="mute">No account yet</span>'}</td><td>${safe(r.dash)?`<a href="${esc(r.dash)}" target="_blank" rel="noopener">Open</a>`:'<span class="mute">None</span>'}</td><td><button class="btn ghost sm" data-del="${esc(r.email)}">Remove</button></td></tr>`}).join(''):'<tr><td colspan="5" class="mute">No students yet.</td></tr>';
+  $('modAdm').innerHTML=MODS.flatMap(m=>vparts(m).map(v=>`<div class="mrow" style="grid-template-columns:minmax(0,1.2fr) minmax(0,2fr)"><span><b>${esc(v.t===m.title?m.title:m.title+' – '+v.t)}</b><br><small class="mute">Week ${m.w}${settings['vid:'+v.f]?' · custom video':VDEF[v.f]?' · VEED':' · no video yet'}</small></span>
+    <input class="f sm" data-vid="${esc(v.f)}" value="${esc(settings['vid:'+v.f]||'')}" placeholder="${VDEF[v.f]?'Using VEED. Paste a new link to replace it':'Paste a YouTube / Bunny / Vimeo / VEED link'}" aria-label="Video link for ${esc(v.t)}"></div>`)).join('');
+}
+async function loadAdmin(){
+  const [r,p]=await Promise.all([sb.from('roster').select('*'),sb.from('progress').select('email,items')]);
+  roster=r.data||[];progAll=p.data||[];if(!$('v-admin').classList.contains('hide'))renderAdmin();
+}
+const setSetting=async(key,value)=>{const {error}=await sb.from('settings').upsert({key,value});if(error)throw error;settings[key]=value};
+$('discForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('discIn').value.trim();
+  if(v&&!safe(v)){toast('Use a full https:// link');return}
+  try{await setSetting('discord',v);toast('Discord link saved')}catch(err){toast('Couldn’t save')}});
+$('addForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('aName').value.trim(),em=$('aEmail').value.trim().toLowerCase(),d=$('aDash').value.trim();
+  if(!n||!em)return toast('Add a name and an email');if(d&&!safe(d)){toast('Use a full https:// link');return}
+  const {error}=await sb.from('roster').upsert({email:em,name:n,dash:d||null});
+  if(error)return toast('Couldn’t add');$('aName').value=$('aEmail').value=$('aDash').value='';toast(n+' added. They can now create their account.');loadAdmin()});
+$('rosterT').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';return}
+  const {error}=await sb.from('roster').delete().eq('email',b.dataset.del);toast(error?'Couldn’t remove':'Removed');loadAdmin()});
+$('modAdm').addEventListener('change',async e=>{const f=e.target.dataset.vid;if(f===undefined)return;const v=e.target.value.trim();
+  if(v&&!embedUrl(v)){toast('That link isn’t a YouTube, Bunny, Vimeo, VEED or Loom video link');return}
+  try{await setSetting('vid:'+f,v);toast(v?'Video saved':'Video reset to default');renderAdmin()}catch(err){toast('Couldn’t save')}});
+
+// ---------- boot ----------
+async function load(){
+  const {data:{session:s}}=await sb.auth.getSession();session=s;
+  if(!s){owner=false;student=null;route();return}
+  me=s.user.id;myEmail=(s.user.email||'').toLowerCase();
+  const [a,r,st,pr]=await Promise.all([
+    sb.from('admins').select('email').eq('email',myEmail).maybeSingle(),
+    sb.from('roster').select('*').eq('email',myEmail).maybeSingle(),
+    sb.from('settings').select('*'),
+    sb.from('progress').select('items').eq('user_id',me).maybeSingle()]);
+  owner=!!a.data;student=r.data||null;
+  settings={};(st.data||[]).forEach(x=>settings[x.key]=x.value);
+  items={...(pr.data?.items||{})};
+  $('navAdmin').classList.toggle('hide',!owner);
+  if(!owner&&!student){await sb.auth.signOut();showForm('fLogin');$('lErr').textContent='Your email isn’t on the student list. Message Cam.';route();return}
+  if(owner)loadAdmin();
+  route();
+}
+if(!sb){$('gNote').textContent='The portal isn’t set up yet (missing Supabase settings).';route()}
+else{
+  sb.auth.onAuthStateChange((ev,s)=>{
+    if(ev==='PASSWORD_RECOVERY'){show('gate');showForm('fReset');return}
+    if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(load,0);
+  });
+  load();
+}
+}
+</script>
+</body>
+</html>

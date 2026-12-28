@@ -1,0 +1,1 @@
+window.ISS_CONFIG={};
