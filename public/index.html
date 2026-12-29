@@ -359,7 +359,7 @@ function embedUrl(u){
   if((m=u.match(/veed\.io\/(?:view|embed)\/([0-9a-f-]{36})/)))return 'https://www.veed.io/embed/'+m[1];
   if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))return 'https://player.vimeo.com/video/'+m[1]+(m[2]?'?h='+m[2]:'');
   if((m=u.match(/loom\.com\/(?:share|embed)\/([0-9a-f]{32})/)))return 'https://www.loom.com/embed/'+m[1];
-  if(/^https:\/\/(iframe|player)\.mediadelivery\.net\//.test(u))return u.replace('/play/','/embed/');
+  if((m=u.match(/^https:\/\/(?:iframe|player)\.mediadelivery\.net\/(?:play|embed)\/(\d+)\/([\w-]+)/)))return 'https://iframe.mediadelivery.net/embed/'+m[1]+'/'+m[2]+'?autoplay=false&preload=true&responsive=true';
   return '';
 }
 const fmt=d=>Math.floor(d/60)+'m '+(d%60)+'s';
