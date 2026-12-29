@@ -352,7 +352,9 @@ const vparts=m=>VIDS[m.id]?VIDS[m.id].map(v=>({f:v.f,t:v.t,d:v.d})):[{f:m.id,t:m
 const vurl=f=>settings['vid:'+f]||VDEF[f]||'';
 function embedUrl(u){
   if(!u)return '';
+  u=u.trim();
   let m;
+  if((m=u.match(/src=["']([^"']+)["']/i)))u=m[1];
   if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/)))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&modestbranding=1';
   if((m=u.match(/veed\.io\/(?:view|embed)\/([0-9a-f-]{36})/)))return 'https://www.veed.io/embed/'+m[1];
   if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))return 'https://player.vimeo.com/video/'+m[1]+(m[2]?'?h='+m[2]:'');
