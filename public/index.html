@@ -203,17 +203,17 @@ a.row:hover{border-color:var(--gold)}
 .tick.on{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
 .sec{font-size:15px;color:#000;font-weight:800;margin:20px 0 8px}
 .watch{display:inline-flex;align-items:center;gap:6px}.watch svg{width:12px;height:12px}
-.cp{margin-top:22px;background:#efefec;border:1px solid #d6d6d1;border-radius:18px;padding:16px 16px 8px}
+.cp{margin-top:22px;background:#2E5E3A;border:1px solid #244b2e;border-radius:18px;padding:16px 16px 8px;color:#fff;box-shadow:0 6px 18px rgba(46,94,58,.18)}
 .cpHead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.cpIco{width:30px;height:30px;border-radius:50%;background:#2b2b2b;color:#fff;display:grid;place-items:center;flex:none}
-.cpIco svg{width:15px;height:15px;stroke:#fff}
-.cpHead b{font-size:16px;letter-spacing:.02em}.cpHead span{color:#555;font-size:14px;font-weight:500}
-.cpNote{color:#555;font-size:14px;margin:0 0 6px 40px}
-.cp .row{background:transparent;border:0;border-top:1px solid #dcdcd7;border-radius:0;padding:12px 2px}
+.cpIco{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.cpIco svg{width:15px;height:15px;stroke:#2E5E3A}
+.cpHead b{font-size:16px;letter-spacing:.02em;color:#fff}.cpHead span{color:#cfe3d4;font-size:14px;font-weight:500}
+.cpNote{color:#cfe3d4;font-size:14px;margin:0 0 6px 40px}
+.cp .row{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.16);border-radius:0;padding:12px 2px;color:#fff}
 .cp .row:first-of-type{border-top:0}
-.cp .row .t{font-weight:600;font-size:16px}
-.cp .tick{border-radius:50%;background:#fff;border-color:#6b6b6b}
-.cp .tick.on{background:#2b2b2b;border-color:#2b2b2b}
+.cp .row .t{font-weight:600;font-size:16px;color:#fff}
+.cp .tick{border-radius:50%;background:transparent;border-color:#fff}
+.cp .tick.on{background:#fff;border-color:#fff;color:#2E5E3A}
 .chip{font-size:14px;color:#000;font-weight:700;white-space:nowrap}
 </style>
 <main id="v-roadmap" class="wrap hide">
@@ -449,7 +449,7 @@ function renderRoad(){
     return `<div class="wkHead"><h2 style="margin:0">${esc(w.title)}</h2><span class="chip">${dn} of ${ks.length} done</span></div>
     <p class="fin"><b>Finish line:</b> ${esc(w.fin)}</p>
     ${w.secs.map(s=>`<p class="sec">${esc(s.name)}</p><div class="list">${s.mods.map(m=>`<a class="row" href="#m-${m[0]}"><span class="tick ${items['m_'+m[0]]?'on':''}" aria-hidden="true">${CHECK}</span><span class="t">${esc(m[1])}<small>${esc(m[2])}</small></span><span class="chip watch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></a>`).join('')}</div>`).join('')}
-    <div class="cp"><div class="cpHead"><span class="cpIco"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h12l-3 4.5 3 4.5H6"/></svg></span><b>Checkpoints</b><span>· ${w.tasks.filter(t=>items['t_'+t[0]]).length} of ${w.tasks.length}</span></div><p class="cpNote">Not videos. Tick each one off once you've done it.</p><div>${w.tasks.map(t=>`<div class="row"><button class="tick ${items['t_'+t[0]]?'on':''}" data-k="t_${t[0]}" aria-pressed="${!!items['t_'+t[0]]}" aria-label="Tick off: ${esc(t[1])}">${CHECK}</button><span class="t">${esc(t[1])}</span></div>`).join('')}</div></div>`}).join('');
+    <div class="cp"><div class="cpHead"><span class="cpIco"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#2E5E3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h12l-3 4.5 3 4.5H6"/></svg></span><b>Checkpoints</b><span>· ${w.tasks.filter(t=>items['t_'+t[0]]).length} of ${w.tasks.length}</span></div><p class="cpNote">Not videos. Tick each one off once you've done it.</p><div>${w.tasks.map(t=>`<div class="row"><button class="tick ${items['t_'+t[0]]?'on':''}" data-k="t_${t[0]}" aria-pressed="${!!items['t_'+t[0]]}" aria-label="Tick off: ${esc(t[1])}">${CHECK}</button><span class="t">${esc(t[1])}</span></div>`).join('')}</div></div>`}).join('');
 }
 $('rWeeks').addEventListener('click',e=>{const b=e.target.closest('button.tick');if(b)toggle(b.dataset.k)});
 
